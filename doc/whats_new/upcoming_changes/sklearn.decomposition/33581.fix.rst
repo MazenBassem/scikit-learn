@@ -1,0 +1,6 @@
+- :class:`decomposition.DictionaryLearning`,
+  :class:`decomposition.MiniBatchDictionaryLearning` and
+  :class:`decomposition.SparseCoder` now raise an informative error in
+  ``transform`` when ``transform_n_nonzero_coefs`` is larger than the number
+  of learned components and ``transform_algorithm="omp"``.
+  By :user:`themavik`.
