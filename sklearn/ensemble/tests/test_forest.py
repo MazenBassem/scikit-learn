@@ -969,8 +969,8 @@ def test_distribution():
 
     # Two variables, one with 2 values, one with 3 values
     X = np.empty((1000, 2))
-    X[:, 0] = np.random.randint(0, 2, 1000)
-    X[:, 1] = np.random.randint(0, 3, 1000)
+    X[:, 0] = rng.randint(0, 2, 1000)
+    X[:, 1] = rng.randint(0, 3, 1000)
     y = rng.rand(1000)
 
     reg = ExtraTreesRegressor(max_features=1, random_state=1).fit(X, y)

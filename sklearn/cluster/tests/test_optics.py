@@ -239,7 +239,7 @@ def test_nowarn_if_metric_bool_data_bool():
     # https://github.com/scikit-learn/scikit-learn/issues/18996
 
     pairwise_metric = "rogerstanimoto"
-    X = np.random.randint(2, size=(5, 2), dtype=bool)
+    X = np.random.RandomState(0).randint(2, size=(5, 2), dtype=bool)
 
     with warnings.catch_warnings():
         warnings.simplefilter("error", DataConversionWarning)
@@ -254,7 +254,7 @@ def test_warn_if_metric_bool_data_no_bool():
     # https://github.com/scikit-learn/scikit-learn/issues/18996
 
     pairwise_metric = "rogerstanimoto"
-    X = np.random.randint(2, size=(5, 2), dtype=np.int32)
+    X = np.random.RandomState(0).randint(2, size=(5, 2), dtype=np.int32)
     msg = f"Data will be converted to boolean for metric {pairwise_metric}"
 
     with pytest.warns(DataConversionWarning, match=msg) as warn_record:
@@ -272,8 +272,9 @@ def test_nowarn_if_metric_no_bool():
     # make sure no conversion warning is raised if
     # metric isn't boolean, no matter what the data type is
     pairwise_metric = "minkowski"
-    X_bool = np.random.randint(2, size=(5, 2), dtype=bool)
-    X_num = np.random.randint(2, size=(5, 2), dtype=np.int32)
+    rng = np.random.RandomState(0)
+    X_bool = rng.randint(2, size=(5, 2), dtype=bool)
+    X_num = rng.randint(2, size=(5, 2), dtype=np.int32)
 
     with warnings.catch_warnings():
         warnings.simplefilter("error", DataConversionWarning)

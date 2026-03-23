@@ -16,8 +16,9 @@ from sklearn.utils._weight_vector import (
 )
 def test_type_invariance(dtype, WeightVector):
     """Check the `dtype` consistency of `WeightVector`."""
-    weights = np.random.rand(100).astype(dtype)
-    average_weights = np.random.rand(100).astype(dtype)
+    rng = np.random.RandomState(0)
+    weights = rng.rand(100).astype(dtype)
+    average_weights = rng.rand(100).astype(dtype)
 
     weight_vector = WeightVector(weights, average_weights)
 

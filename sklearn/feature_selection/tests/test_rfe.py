@@ -595,8 +595,9 @@ def test_rfecv_cv_results_n_features(
 
 @pytest.mark.parametrize("ClsRFE", [RFE, RFECV])
 def test_multioutput(ClsRFE):
-    X = np.random.normal(size=(10, 3))
-    y = np.random.randint(2, size=(10, 2))
+    rng = np.random.RandomState(0)
+    X = rng.normal(size=(10, 3))
+    y = rng.randint(2, size=(10, 2))
     clf = RandomForestClassifier(n_estimators=5)
     rfe_test = ClsRFE(clf)
     rfe_test.fit(X, y)

@@ -133,7 +133,7 @@ def test_ovr_partial_fit():
 
     # Test when mini batches doesn't have all classes
     # with SGDClassifier
-    X = np.abs(np.random.randn(14, 2))
+    X = np.abs(np.random.RandomState(0).randn(14, 2))
     y = [1, 1, 1, 1, 2, 3, 3, 0, 0, 2, 3, 1, 2, 3]
 
     ovr = OneVsRestClassifier(
@@ -155,7 +155,7 @@ def test_ovr_partial_fit():
 
 def test_ovr_partial_fit_exceptions():
     ovr = OneVsRestClassifier(MultinomialNB())
-    X = np.abs(np.random.randn(14, 2))
+    X = np.abs(np.random.RandomState(0).randn(14, 2))
     y = [1, 1, 1, 1, 2, 3, 3, 0, 0, 2, 3, 1, 2, 3]
     ovr.partial_fit(X[:7], y[:7], np.unique(y))
     # If a new class that was not in the first call of partial fit is seen
@@ -573,7 +573,7 @@ def test_ovo_partial_fit_predict():
     assert np.mean(y == pred1) > 0.65
 
     ovo = OneVsOneClassifier(MultinomialNB())
-    X = np.random.rand(14, 2)
+    X = np.random.RandomState(0).rand(14, 2)
     y = [1, 1, 2, 3, 3, 0, 0, 4, 4, 4, 4, 4, 2, 2]
     ovo.partial_fit(X[:7], y[:7], [0, 1, 2, 3, 4])
     ovo.partial_fit(X[7:], y[7:])

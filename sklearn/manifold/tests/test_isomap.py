@@ -219,9 +219,10 @@ def test_different_metric(global_dtype, metric, p, is_euclidean):
 def test_isomap_clone_bug():
     # regression test for bug reported in #6062
     model = manifold.Isomap()
+    rng = np.random.RandomState(0)
     for n_neighbors in [10, 15, 20]:
         model.set_params(n_neighbors=n_neighbors)
-        model.fit(np.random.rand(50, 2))
+        model.fit(rng.rand(50, 2))
         assert model.nbrs_.n_neighbors == n_neighbors
 
 

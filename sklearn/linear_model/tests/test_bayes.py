@@ -226,13 +226,15 @@ def test_ard_accuracy_on_easy_problem(global_random_seed, n_samples, n_features)
 
 
 @pytest.mark.parametrize("constructor_name", ["array", "dataframe"])
-def test_return_std(constructor_name):
+def test_return_std(constructor_name, global_random_seed):
     # Test return_std option for both Bayesian regressors
+    rng = np.random.RandomState(global_random_seed)
+
     def f(X):
         return np.dot(X, w) + b
 
     def f_noise(X, noise_mult):
-        return f(X) + np.random.randn(X.shape[0]) * noise_mult
+        return f(X) + rng.randn(X.shape[0]) * noise_mult
 
     d = 5
     n_train = 50
@@ -241,10 +243,10 @@ def test_return_std(constructor_name):
     w = np.array([1.0, 0.0, 1.0, -1.0, 0.0])
     b = 1.0
 
-    X = np.random.random((n_train, d))
+    X = rng.random((n_train, d))
     X = _convert_container(X, constructor_name)
 
-    X_test = np.random.random((n_test, d))
+    X_test = rng.random((n_test, d))
     X_test = _convert_container(X_test, constructor_name)
 
     for decimal, noise_mult in enumerate([1, 0.1, 0.01]):

@@ -27,8 +27,10 @@ def test_nonmetric_lower_normalized_stress():
     # compared to metric MDS (non-regression test for issue 27028)
     X, _ = load_iris(return_X_y=True)
     sim = euclidean_distances(X)
-    np.random.seed(42)
-    Z = np.random.normal(size=(X.shape[0], 2))
+    # Fixed seed: the stress1 > stress2 property is a statistical tendency,
+    # not a guarantee for every random init.
+    rng = np.random.RandomState(42)
+    Z = rng.normal(size=(X.shape[0], 2))
 
     _, stress1 = mds.smacof(
         sim, init=Z, n_components=2, max_iter=1000, n_init=1, normalized_stress=True

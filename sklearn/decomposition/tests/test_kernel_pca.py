@@ -78,7 +78,7 @@ def test_kernel_pca_invalid_parameters():
     )
     err_ms = "Cannot fit_inverse_transform with a precomputed kernel"
     with pytest.raises(ValueError, match=err_ms):
-        estimator.fit(np.random.randn(10, 10))
+        estimator.fit(np.random.RandomState(0).randn(10, 10))
 
 
 def test_kernel_pca_consistent_transform(global_random_seed):
@@ -493,7 +493,7 @@ def test_kernel_pca_inverse_transform_reconstruction():
 
 
 def test_kernel_pca_raise_not_fitted_error():
-    X = np.random.randn(15).reshape(5, 3)
+    X = np.random.RandomState(0).randn(15).reshape(5, 3)
     kpca = KernelPCA()
     kpca.fit(X)
     with pytest.raises(NotFittedError):

@@ -347,9 +347,10 @@ def test_linear_regression_pd_sparse_dataframe_warning():
     pd = pytest.importorskip("pandas")
 
     # Warning is raised only when some of the columns is sparse
-    df = pd.DataFrame({"0": np.random.randn(10)})
+    rng = np.random.RandomState(0)
+    df = pd.DataFrame({"0": rng.randn(10)})
     for col in range(1, 4):
-        arr = np.random.randn(10)
+        arr = rng.randn(10)
         arr[:8] = 0
         # all columns but the first column is sparse
         if col != 0:

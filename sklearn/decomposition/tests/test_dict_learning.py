@@ -646,7 +646,7 @@ def test_sparse_coder_estimator_clone():
     assert id(cloned) != id(coder)
     np.testing.assert_allclose(cloned.dictionary, coder.dictionary)
     assert id(cloned.dictionary) != id(coder.dictionary)
-    data = np.random.rand(n_samples, n_features).astype(np.float32)
+    data = rng.rand(n_samples, n_features).astype(np.float32)
     np.testing.assert_allclose(cloned.transform(data), coder.transform(data))
 
 
@@ -666,7 +666,7 @@ def test_sparse_coder_parallel_mmap():
     # if they are larger than 1MB. The 4 accounts for float32
     # data type
     n_samples = int(2e6) // (4 * n_features)
-    data = np.random.rand(n_samples, n_features).astype(np.float32)
+    data = rng.rand(n_samples, n_features).astype(np.float32)
 
     sc = SparseCoder(init_dict, transform_algorithm="omp", n_jobs=2)
     sc.fit_transform(data)

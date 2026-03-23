@@ -499,7 +499,7 @@ def test_temperature_scaling_input_validation(global_dtype):
     # Check that _TemperatureScaling can handle 2d-array with only 1 feature
     X = np.arange(10).astype(global_dtype)
     X_2d = X.reshape(-1, 1)
-    y = np.random.randint(0, 2, size=X.shape[0])
+    y = np.random.RandomState(0).randint(0, 2, size=X.shape[0])
 
     ts = _TemperatureScaling().fit(X, y)
     ts_2d = _TemperatureScaling().fit(X_2d, y)
@@ -581,7 +581,7 @@ def test_calibration_less_classes(ensemble):
     # split does not contain all classes
     # In 1st split, train is missing class 0
     # In 3rd split, train is missing class 3
-    X = np.random.randn(12, 5)
+    X = np.random.RandomState(0).randn(12, 5)
     y = [0, 0, 0, 1] + [1, 1, 2, 2] + [2, 3, 3, 3]
     clf = DecisionTreeClassifier(random_state=7)
     cal_clf = CalibratedClassifierCV(
@@ -1212,7 +1212,7 @@ def test_error_less_class_samples_than_folds():
 
     non-regression test for issue #28841.
     """
-    X = np.random.normal(size=(20, 3))
+    X = np.random.RandomState(0).normal(size=(20, 3))
     y = ["a"] * 10 + ["b"] * 10
 
     CalibratedClassifierCV(cv=3).fit(X, y)

@@ -111,6 +111,18 @@ else
     global_status=1
 fi
 
+# Check for calls to the global NumPy RNG (np.random.rand etc.) in tests
+echo -e "### Checking for global NumPy RNG usage in tests ###\n"
+python maint_tools/check_global_numpy_rng.py
+status=$?
+if [[ $status -eq 0 ]]
+then
+    echo -e "No problems detected related to global NumPy RNG usage\n"
+else
+    echo -e "\nProblems detected by global NumPy RNG check, please use a local RandomState\n"
+    global_status=1
+fi
+
 echo -e "### Linting completed ###\n"
 
 if [[ $global_status -eq 1 ]]

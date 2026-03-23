@@ -1157,7 +1157,13 @@ def test_robust_scaler_error_sparse():
 
 @pytest.mark.parametrize("with_centering", [True, False])
 @pytest.mark.parametrize("with_scaling", [True, False])
-@pytest.mark.parametrize("X", [np.random.randn(10, 3), sparse.rand(10, 3, density=0.5)])
+@pytest.mark.parametrize(
+    "X",
+    [
+        np.random.RandomState(0).randn(10, 3),
+        sparse.rand(10, 3, density=0.5, random_state=0),
+    ],
+)
 def test_robust_scaler_attributes(X, with_centering, with_scaling):
     # check consistent type of attributes
     if with_centering and sparse.issparse(X):
@@ -1180,7 +1186,7 @@ def test_robust_scaler_attributes(X, with_centering, with_scaling):
 def test_robust_scaler_col_zero_sparse(csr_container):
     # check that the scaler is working when there is not data materialized in a
     # column of a sparse matrix
-    X = np.random.randn(10, 5)
+    X = np.random.RandomState(0).randn(10, 5)
     X[:, 0] = 0
     X = csr_container(X)
 
@@ -1452,7 +1458,7 @@ def test_quantile_transform_subsampling():
     # dense support
     n_samples = 1000000
     n_quantiles = 1000
-    X = np.sort(np.random.sample((n_samples, 1)), axis=0)
+    X = np.sort(np.random.RandomState(0).sample((n_samples, 1)), axis=0)
     ROUND = 5
     inf_norm_arr = []
     for random_state in range(ROUND):
@@ -1575,7 +1581,7 @@ def test_quantile_transform_bounds(csc_container):
     assert_array_almost_equal(X_trans, X1)
 
     # check that values outside of the range learned will be mapped properly.
-    X = np.random.random((1000, 1))
+    X = np.random.RandomState(0).random((1000, 1))
     transformer = QuantileTransformer()
     transformer.fit(X)
     assert transformer.transform([[-10]]) == transformer.transform([[np.min(X)]])

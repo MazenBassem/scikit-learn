@@ -251,6 +251,17 @@ def pytest_collection_modifyitems(config, items):
             ]:
                 item.add_marker(skip_marker)
 
+    if config.getoption("--only-global-random-seed"):
+        selected, deselected = [], []
+        for item in items:
+            if "global_random_seed" in getattr(item, "fixturenames", ()):
+                selected.append(item)
+            else:
+                deselected.append(item)
+        if deselected:
+            config.hook.pytest_deselected(items=deselected)
+        items[:] = selected
+
 
 @pytest.fixture(scope="function")
 def pyplot():
@@ -429,6 +440,16 @@ def pytest_addoption(parser, pluginmanager):
         action="store_true",
         default=False,
         help="raise for spmatrix usage that breaks sparray",
+    )
+    parser.addoption(
+        "--only-global-random-seed",
+        action="store_true",
+        default=False,
+        help=(
+            "Collect only tests that use the global_random_seed fixture. "
+            "Combine with SKLEARN_TESTS_GLOBAL_RANDOM_SEED=all to sweep "
+            "every seed-sensitive test across seeds 0-99."
+        ),
     )
 
 

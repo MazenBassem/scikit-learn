@@ -342,9 +342,10 @@ def test_kmeans_init_auto_with_initial_centroids(Estimator, init, expected_n_ini
     https://github.com/scikit-learn/scikit-learn/pull/26657
     """
     n_sample, n_features, n_clusters = 100, 10, 5
-    X = np.random.randn(n_sample, n_features)
+    rng = np.random.RandomState(0)
+    X = rng.randn(n_sample, n_features)
     if init == "array-like":
-        init = np.random.randn(n_clusters, n_features)
+        init = rng.randn(n_clusters, n_features)
     if expected_n_init == "default":
         expected_n_init = 3 if Estimator is MiniBatchKMeans else 10
 

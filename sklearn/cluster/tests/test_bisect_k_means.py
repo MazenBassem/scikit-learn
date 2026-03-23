@@ -154,7 +154,7 @@ def test_one_feature():
     # Check that no error is raised when there is only one feature
     # Non-regression test for:
     # https://github.com/scikit-learn/scikit-learn/issues/27236
-    X = np.random.normal(size=(128, 1))
+    X = np.random.RandomState(0).normal(size=(128, 1))
     BisectingKMeans(bisecting_strategy="biggest_inertia", random_state=0).fit(X)
 
 

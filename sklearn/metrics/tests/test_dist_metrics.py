@@ -317,7 +317,7 @@ def test_haversine_metric(X, Y, csr_container):
 
 
 def test_pyfunc_metric():
-    X = np.random.random((10, 3))
+    X = np.random.RandomState(0).random((10, 3))
 
     euclidean = DistanceMetric.get_metric("euclidean")
     pyfunc = DistanceMetric.get_metric("pyfunc", func=dist_func, p=2)

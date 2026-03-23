@@ -91,7 +91,7 @@ def _check_statistics(
 @pytest.mark.parametrize("csr_container", CSR_CONTAINERS)
 def test_imputation_shape(strategy, csr_container):
     # Verify the shapes of the imputed matrix for different strategies.
-    X = np.random.randn(10, 2)
+    X = np.random.RandomState(0).randn(10, 2)
     X[::2] = np.nan
 
     imputer = SimpleImputer(strategy=strategy)
@@ -1044,7 +1044,7 @@ def test_iterative_imputer_min_max_array_like(min_value, max_value, correct_outp
 def test_iterative_imputer_catch_min_max_error(min_value, max_value, err_msg):
     # check that passing scalar or array-like
     # for min_value and max_value in IterativeImputer works
-    X = np.random.random((10, 3))
+    X = np.random.RandomState(0).random((10, 3))
     imputer = IterativeImputer(min_value=min_value, max_value=max_value)
     with pytest.raises(ValueError, match=err_msg):
         imputer.fit(X)

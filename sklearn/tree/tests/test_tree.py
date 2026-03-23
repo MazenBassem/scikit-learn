@@ -1138,7 +1138,7 @@ def test_sample_weight_invalid():
 
     clf = DecisionTreeClassifier(random_state=0)
 
-    sample_weight = np.random.rand(100, 1)
+    sample_weight = np.random.RandomState(0).rand(100, 1)
     with pytest.raises(ValueError):
         clf.fit(X, y, sample_weight=sample_weight)
 
@@ -1331,8 +1331,9 @@ def test_realloc():
 def test_huge_allocations():
     n_bits = 8 * struct.calcsize("P")
 
-    X = np.random.randn(10, 2)
-    y = np.random.randint(0, 2, 10)
+    rng = np.random.RandomState(0)
+    X = rng.randn(10, 2)
+    y = rng.randint(0, 2, 10)
 
     # Sanity check: we cannot request more memory than the size of the address
     # space. Currently raises OverflowError.

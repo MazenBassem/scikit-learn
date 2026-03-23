@@ -9,7 +9,7 @@ from sklearn.utils._testing import _convert_container, assert_allclose
 
 @pytest.fixture
 def data():
-    X = np.random.randn(10, 2)
+    X = np.random.RandomState(0).randn(10, 2)
     X[::2] = np.nan
     return X
 

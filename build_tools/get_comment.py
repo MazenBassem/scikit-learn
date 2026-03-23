@@ -187,6 +187,22 @@ def get_message(log_file, repo_str, pr_number, sha, run_id, details, versions):
         details=details,
     )
 
+    # global NumPy RNG usage in tests
+    message += get_step_message(
+        log,
+        start="### Checking for global NumPy RNG usage in tests ###",
+        end="Problems detected by global NumPy RNG check",
+        title="Global NumPy RNG",
+        message=(
+            "Test files must not call the global NumPy RNG "
+            "(e.g. `np.random.rand`, `np.random.randint`). Use a local "
+            "`np.random.RandomState` instead, seeded from the "
+            "`global_random_seed` fixture when the test is seed-sensitive. "
+            "Here you can see the detected issues."
+        ),
+        details=details,
+    )
+
     if not message:
         # no issues detected, the linting succeeded
         return None

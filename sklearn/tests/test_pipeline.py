@@ -1733,7 +1733,8 @@ def test_pipeline_missing_values_leniency():
     # check that pipeline let the missing values validation to
     # the underlying transformers and predictors.
     X, y = iris.data.copy(), iris.target.copy()
-    mask = np.random.choice([1, 0], X.shape, p=[0.1, 0.9]).astype(bool)
+    rng = np.random.RandomState(0)
+    mask = rng.choice([1, 0], X.shape, p=[0.1, 0.9]).astype(bool)
     X[mask] = np.nan
     pipe = make_pipeline(SimpleImputer(), LogisticRegression())
     assert pipe.fit(X, y).score(X, y) > 0.4

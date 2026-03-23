@@ -155,7 +155,11 @@ def test_as_float_array():
 
 
 @pytest.mark.parametrize(
-    "X", [np.random.random((10, 2)), _sparse_random_array((10, 2), format="csr")]
+    "X",
+    [
+        np.random.RandomState(0).random((10, 2)),
+        _sparse_random_array((10, 2), format="csr"),
+    ],
 )
 def test_as_float_array_nan(X):
     X = X.copy()
@@ -1813,7 +1817,7 @@ def test_deprecate_positional_args_warns_for_class():
 
 @pytest.mark.parametrize("indices", [None, [1, 3]])
 def test_check_method_params(indices):
-    X = np.random.randn(4, 2)
+    X = np.random.RandomState(0).randn(4, 2)
     _params = {
         "list": [1, 2, 3, 4],
         "array": np.array([1, 2, 3, 4]),
@@ -2291,7 +2295,7 @@ def test_check_array_writeable_np():
     """Check the behavior of check_array when a writeable array is requested
     without copy if possible, on numpy arrays.
     """
-    X = np.random.uniform(size=(10, 10))
+    X = np.random.RandomState(0).uniform(size=(10, 10))
 
     out = check_array(X, copy=False, force_writeable=True)
     # X is already writeable, no copy is needed
@@ -2313,7 +2317,7 @@ def test_check_array_writeable_mmap():
     A common situation is when a meta-estimators run in parallel using multiprocessing
     with joblib, which creates read-only memory-maps of large arrays.
     """
-    X = np.random.uniform(size=(10, 10))
+    X = np.random.RandomState(0).uniform(size=(10, 10))
 
     mmap = create_memmap_backed_data(X, mmap_mode="w+")
     out = check_array(mmap, copy=False, force_writeable=True)
@@ -2334,7 +2338,7 @@ def test_check_array_writeable_df():
     """
     pd = pytest.importorskip("pandas")
 
-    X = np.random.uniform(size=(10, 10))
+    X = np.random.RandomState(0).uniform(size=(10, 10))
     df = pd.DataFrame(X, copy=False)
 
     out = check_array(df, copy=False, force_writeable=True)

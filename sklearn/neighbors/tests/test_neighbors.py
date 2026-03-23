@@ -2240,12 +2240,12 @@ def test_pipeline_with_nearest_neighbors_transformer():
 @pytest.mark.parametrize(
     "X, metric, metric_params, expected_algo",
     [
-        (np.random.randint(10, size=(10, 10)), "precomputed", None, "brute"),
-        (np.random.randn(10, 20), "euclidean", None, "brute"),
-        (np.random.randn(8, 5), "euclidean", None, "brute"),
-        (np.random.randn(10, 5), "euclidean", None, "kd_tree"),
-        (np.random.randn(10, 5), "seuclidean", {"V": [2] * 5}, "ball_tree"),
-        (np.random.randn(10, 5), "correlation", None, "brute"),
+        (rng.randint(10, size=(10, 10)), "precomputed", None, "brute"),
+        (rng.randn(10, 20), "euclidean", None, "brute"),
+        (rng.randn(8, 5), "euclidean", None, "brute"),
+        (rng.randn(10, 5), "euclidean", None, "kd_tree"),
+        (rng.randn(10, 5), "seuclidean", {"V": [2] * 5}, "ball_tree"),
+        (rng.randn(10, 5), "correlation", None, "brute"),
     ],
 )
 def test_auto_algorithm(X, metric, metric_params, expected_algo):

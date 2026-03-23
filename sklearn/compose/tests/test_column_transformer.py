@@ -1360,7 +1360,7 @@ def test_column_transformer_callable_specifier_dataframe():
 
 
 def test_column_transformer_negative_column_indexes():
-    X = np.random.randn(2, 2)
+    X = np.random.RandomState(0).randn(2, 2)
     X_categories = np.array([[1], [2]])
     X = np.concatenate([X, X_categories], axis=1)
 
@@ -2568,7 +2568,7 @@ def test_column_transformer_remainder_passthrough_naming_consistency(transform_o
     https://github.com/scikit-learn/scikit-learn/issues/28232
     """
     pd = pytest.importorskip("pandas")
-    X = pd.DataFrame(np.random.randn(10, 4))
+    X = pd.DataFrame(np.random.RandomState(0).randn(10, 4))
 
     preprocessor = ColumnTransformer(
         transformers=[("scaler", StandardScaler(), [0, 1])],

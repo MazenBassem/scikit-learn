@@ -818,8 +818,8 @@ def test_qda_shrinkage_performance(
 
     X = np.concatenate(
         [
-            np.random.randn(n_samples // 2, n_features) * np.sqrt(vars1),
-            np.random.randn(n_samples // 2, n_features) * np.sqrt(vars2),
+            rng.standard_normal((n_samples // 2, n_features)) * np.sqrt(vars1),
+            rng.standard_normal((n_samples // 2, n_features)) * np.sqrt(vars2),
         ],
         axis=0,
     )

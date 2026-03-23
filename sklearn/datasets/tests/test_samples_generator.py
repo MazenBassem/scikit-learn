@@ -255,7 +255,7 @@ def test_make_classification_return_x_y():
             "Weights specified but incompatible with number of classes.",
         ),
         (
-            np.random.random(3),
+            np.random.RandomState(0).random(3),
             ValueError,
             "Weights specified but incompatible with number of classes.",
         ),

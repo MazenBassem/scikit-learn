@@ -173,7 +173,7 @@ def test_no_empty_slice_warning():
     # test if we avoid numpy warnings for computing over empty arrays
     n_components = 10
     n_features = n_components + 2  # anything > n_comps triggered it in 0.16
-    X = np.random.uniform(-1, 1, size=(n_components, n_features))
+    X = np.random.RandomState(0).uniform(-1, 1, size=(n_components, n_features))
     pca = PCA(n_components=n_components)
     with warnings.catch_warnings():
         warnings.simplefilter("error", RuntimeWarning)

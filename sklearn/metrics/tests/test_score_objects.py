@@ -750,7 +750,7 @@ def test_multimetric_scorer_calls_method_once(
     expected_decision_func_count,
 ):
     X, y = np.array([[1], [1], [0], [0], [0]]), np.array([0, 1, 1, 1, 0])
-    pos_proba = np.random.rand(X.shape[0])
+    pos_proba = np.random.RandomState(0).rand(X.shape[0])
     proba = np.c_[1 - pos_proba, pos_proba]
 
     class MyClassifier(ClassifierMixin, BaseEstimator):

@@ -239,7 +239,7 @@ def test_lda_preplexity_mismatch():
     rng = np.random.RandomState(0)
     n_components = rng.randint(3, 6)
     n_samples = rng.randint(6, 10)
-    X = np.random.randint(4, size=(n_samples, 10))
+    X = rng.randint(4, size=(n_samples, 10))
     lda = LatentDirichletAllocation(
         n_components=n_components,
         learning_offset=5.0,
