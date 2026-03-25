@@ -378,6 +378,12 @@ class SimpleImputer(_BaseImputer):
             # Use the dtype seen in `fit` for non-`fit` conversion
             self._fit_dtype = X.dtype
 
+        # Boolean arrays are not natively supported by downstream operations
+        # (e.g. scipy.stats.mode rejects bool since SciPy 1.11). Upcast to
+        # int8 which is semantically equivalent (True->1, False->0).
+        if X.dtype.kind == "b":
+            X = X.astype(np.int8)
+
         _check_inputs_dtype(X, self.missing_values)
         if X.dtype.kind not in ("i", "u", "f", "O"):
             raise ValueError(
@@ -957,6 +963,11 @@ class MissingIndicator(TransformerMixin, BaseEstimator):
             dtype=None,
             ensure_all_finite=ensure_all_finite,
         )
+        # Boolean arrays are not natively supported by downstream operations.
+        # Upcast to int8 which is semantically equivalent (True->1, False->0).
+        if X.dtype.kind == "b":
+            X = X.astype(np.int8)
+
         _check_inputs_dtype(X, self.missing_values)
         if X.dtype.kind not in ("i", "u", "f", "O"):
             raise ValueError(

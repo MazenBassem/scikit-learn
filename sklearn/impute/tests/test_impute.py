@@ -1775,6 +1775,63 @@ def test_imputer_transform_preserves_numeric_dtype(dtype_test):
     assert X_trans.dtype == dtype_test
 
 
+@pytest.mark.parametrize("strategy", ["mean", "median", "most_frequent", "constant"])
+def test_simple_imputer_bool_dtype(strategy):
+    """Check that SimpleImputer handles boolean input arrays.
+
+    Boolean arrays are upcast to int8 internally because scipy.stats.mode
+    rejects bool dtype since SciPy 1.11. We verify that all strategies
+    accept bool input without error and produce correct output.
+
+    Non-regression test for boolean dtype support.
+    """
+    X = np.array(
+        [[True, True, False], [False, True, True], [True, False, True]], dtype=bool
+    )
+    kwargs = {"strategy": strategy, "missing_values": False}
+    if strategy == "constant":
+        kwargs["fill_value"] = 1
+
+    imp = SimpleImputer(**kwargs)
+    result = imp.fit_transform(X)
+
+    if strategy in ("mean", "median"):
+        assert result.dtype == np.float64
+    else:
+        assert result.dtype == np.int8
+
+    # False values (missing) should be replaced; no False should remain
+    assert (result != 0).all()
+
+
+def test_missing_indicator_bool_dtype():
+    """Check that MissingIndicator handles boolean input arrays.
+
+    Non-regression test for boolean dtype support.
+    """
+    X = np.array([[True, False], [False, True], [True, True]], dtype=bool)
+    mi = MissingIndicator(missing_values=False)
+    result = mi.fit_transform(X)
+
+    assert result.dtype == bool
+    expected = np.array([[False, True], [True, False], [False, False]])
+    assert_array_equal(result, expected)
+
+
+def test_simple_imputer_bool_fit_transform_consistency():
+    """Check that fit on bool and transform on new bool data works correctly."""
+    X_train = np.array([[True, False], [True, True], [False, True]], dtype=bool)
+    X_test = np.array([[False, True], [True, False]], dtype=bool)
+
+    imp = SimpleImputer(strategy="most_frequent", missing_values=False)
+    imp.fit(X_train)
+    result = imp.transform(X_test)
+
+    assert result.dtype == np.int8
+    # False values (missing) should be imputed with the most frequent value
+    assert (result != 0).all()
+
+
 @pytest.mark.parametrize("array_type", ["array", "sparse"])
 @pytest.mark.parametrize("strategy", ["mean", "median", "most_frequent"])
 @pytest.mark.parametrize("keep_empty_features", [True, False])
